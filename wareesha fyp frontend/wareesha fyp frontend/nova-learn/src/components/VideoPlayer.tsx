@@ -7,9 +7,10 @@ interface VideoPlayerProps {
   downloadUrl?: string;
   isLoading?: boolean;
   topic?: string;
+  onVideoElement?: (el: HTMLVideoElement | null) => void;
 }
 
-const VideoPlayer = ({ videoUrl, downloadUrl, isLoading, topic }: VideoPlayerProps) => {
+const VideoPlayer = ({ videoUrl, downloadUrl, isLoading, topic, onVideoElement }: VideoPlayerProps) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -126,7 +127,10 @@ const VideoPlayer = ({ videoUrl, downloadUrl, isLoading, topic }: VideoPlayerPro
   return (
     <div className="relative w-full aspect-video rounded-2xl bg-black overflow-hidden group shadow-xl border border-border/50">
       <video
-        ref={videoRef}
+        ref={(el) => {
+          videoRef.current = el;
+          onVideoElement?.(el);
+        }}
         key={videoUrl}
         src={videoUrl}
         className="w-full h-full object-contain"

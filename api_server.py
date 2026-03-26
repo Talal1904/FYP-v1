@@ -78,6 +78,16 @@ class JobStatus(BaseModel):
     files: Optional[Dict[str, str]] = None
     error: Optional[str] = None
 
+class FeedbackVideoRequest(BaseModel):
+    jobId: str
+    timestamp: float
+    question: str
+
+class FeedbackVideoResponse(BaseModel):
+    feedbackJobId: str
+    videoUrl: str
+    status: str
+
 # In-memory job tracking (in production, use Redis or database)
 jobs: Dict[str, JobStatus] = {}
 
@@ -120,6 +130,7 @@ async def root():
         "docs": "/docs",
         "endpoints": {
             "generate": "/generate",
+            "generate_feedback_video": "/generate-feedback-video",
             "status": "/status/{job_id}",
             "download": "/download/{job_id}/{file_type}",
             "health": "/health"
@@ -136,6 +147,7 @@ async def api_info():
         "docs": "/docs",
         "endpoints": {
             "generate": "/generate",
+            "generate_feedback_video": "/generate-feedback-video",
             "status": "/status/{job_id}",
             "download": "/download/{job_id}/{file_type}",
             "health": "/health"
@@ -253,6 +265,184 @@ async def download_file(job_id: str, file_type: str):
 async def list_jobs():
     """List all jobs"""
     return {"jobs": list(jobs.values())}
+
+def _resolve_original_context_paths(base_job_id: str) -> tuple[Path, Path]:
+    """Resolve script/code paths from original job artifacts."""
+    if base_job_id not in jobs:
+        raise HTTPException(status_code=404, detail="Original job not found")
+
+    base_job = jobs[base_job_id]
+    if base_job.status != "completed":
+        raise HTTPException(status_code=400, detail="Original job is not completed yet")
+
+    default_dir = Path("generated") / base_job_id
+    script_path = default_dir / "script.txt"
+    code_path = default_dir / "manim_code.py"
+
+    if base_job.files:
+        script_path = Path(base_job.files.get("script", str(script_path)))
+        code_path = Path(base_job.files.get("code", str(code_path)))
+
+    if not script_path.exists():
+        raise HTTPException(status_code=404, detail=f"Original script file not found: {script_path}")
+    if not code_path.exists():
+        raise HTTPException(status_code=404, detail=f"Original manim code file not found: {code_path}")
+
+    return script_path, code_path
+
+def _build_feedback_script_prompt(topic: str, timestamp: float, question: str, original_script: str, original_code: str) -> str:
+    """Build prompt to produce a short clarification-only script."""
+    return f"""
+You are creating a short clarification script for an educational video follow-up.
+
+ORIGINAL TOPIC:
+{topic}
+
+USER CONFUSION QUESTION:
+{question}
+
+REFERENCE TIMESTAMP IN ORIGINAL VIDEO (seconds):
+{timestamp}
+
+ORIGINAL SCRIPT CONTEXT:
+{original_script}
+
+ORIGINAL MANIM CODE CONTEXT:
+{original_code}
+
+TASK:
+- Write a concise clarification script that only explains the confusion question.
+- Stay faithful to the original context, notation, terminology, and teaching style.
+- Keep it short and focused (roughly 45-90 seconds spoken).
+- Do not restart the full lesson or add unrelated concepts.
+- The output must be plain spoken script text only.
+""".strip()
+
+def _create_feedback_topic(topic: str, timestamp: float, question: str) -> str:
+    """Create prompt/topic for synchronization and manim code generation."""
+    return (
+        f"Clarification for topic '{topic}'. "
+        f"Question at {timestamp:.2f}s: {question}. "
+        "Generate a focused mini-lesson that explains only this confusion."
+    )
+
+@app.post("/generate-feedback-video", response_model=FeedbackVideoResponse)
+async def generate_feedback_video(request: FeedbackVideoRequest):
+    """Synchronously generate a focused clarification video from prior job context."""
+    global audio_first_llm
+
+    if not audio_first_llm:
+        raise HTTPException(status_code=503, detail="Audio-first system not initialized")
+    if not request.question.strip():
+        raise HTTPException(status_code=400, detail="question is required")
+
+    script_path, code_path = _resolve_original_context_paths(request.jobId)
+    base_job = jobs[request.jobId]
+
+    try:
+        original_script = script_path.read_text(encoding="utf-8")
+        original_code = code_path.read_text(encoding="utf-8")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to read original context files: {e}")
+
+    feedback_job_id = f"{request.jobId}-fb-{str(uuid.uuid4())[:6]}"
+    feedback_topic = _create_feedback_topic(base_job.topic, request.timestamp, request.question.strip())
+
+    jobs[feedback_job_id] = JobStatus(
+        job_id=feedback_job_id,
+        status="processing",
+        progress="Generating clarification script from original context...",
+        topic=feedback_topic,
+        output_format=base_job.output_format,
+        created_at=datetime.now().isoformat()
+    )
+
+    try:
+        script_prompt = _build_feedback_script_prompt(
+            topic=base_job.topic,
+            timestamp=request.timestamp,
+            question=request.question.strip(),
+            original_script=original_script,
+            original_code=original_code
+        )
+
+        clarification_script = audio_first_llm.generate_natural_script(script_prompt)
+        jobs[feedback_job_id].progress = "Generating clarification audio and synchronized visuals..."
+
+        result = audio_first_llm.generate_audio_first_content(
+            feedback_topic,
+            feedback_job_id,
+            clarification_script
+        )
+
+        jobs[feedback_job_id].progress = "Rendering clarification video..."
+        video_path = None
+        final_video_path = None
+
+        if result.get("compilation_successful", False):
+            try:
+                video_path = generate_video_3b1b(
+                    result["manim_code"],
+                    feedback_job_id,
+                    output_format=base_job.output_format
+                )
+            except Exception as e:
+                logger.error(f"❌ Feedback video rendering failed ({feedback_job_id}): {e}")
+                video_path = None
+        else:
+            logger.warning(f"⚠️ Feedback code compilation failed ({feedback_job_id}), skipping video render")
+
+        if video_path and Path(video_path).exists():
+            try:
+                final_video_path = merge_audio_video(
+                    str(result["audio_path"]),
+                    str(video_path),
+                    feedback_job_id,
+                    "complete_video"
+                )
+            except Exception as e:
+                logger.warning(f"⚠️ Feedback video merge failed ({feedback_job_id}): {e}")
+                final_video_path = None
+
+        output_dir = Path("generated") / feedback_job_id
+        files = {
+            "audio": str(result["audio_path"]),
+            "script": str(output_dir / "script.txt"),
+            "code": str(output_dir / "manim_code.py")
+        }
+        if video_path:
+            files["video"] = str(video_path)
+        if final_video_path:
+            files["complete_video"] = str(final_video_path)
+
+        jobs[feedback_job_id].status = "completed"
+        jobs[feedback_job_id].progress = "Clarification video generated successfully"
+        jobs[feedback_job_id].completed_at = datetime.now().isoformat()
+        jobs[feedback_job_id].files = files
+
+        video_file_type = "complete_video" if final_video_path else "video"
+        if video_file_type not in files:
+            raise HTTPException(status_code=500, detail="Feedback generation succeeded but no playable video file found")
+
+        return FeedbackVideoResponse(
+            feedbackJobId=feedback_job_id,
+            videoUrl=f"/download/{feedback_job_id}/{video_file_type}",
+            status="completed"
+        )
+
+    except HTTPException as http_err:
+        jobs[feedback_job_id].status = "failed"
+        jobs[feedback_job_id].progress = "Clarification generation failed"
+        jobs[feedback_job_id].error = str(http_err.detail)
+        jobs[feedback_job_id].completed_at = datetime.now().isoformat()
+        raise http_err
+    except Exception as e:
+        logger.error(f"❌ Feedback generation failed ({feedback_job_id}): {e}")
+        jobs[feedback_job_id].status = "failed"
+        jobs[feedback_job_id].progress = "Clarification generation failed"
+        jobs[feedback_job_id].error = str(e)
+        jobs[feedback_job_id].completed_at = datetime.now().isoformat()
+        raise HTTPException(status_code=500, detail=f"Failed to generate feedback video: {e}")
 
 async def process_video_generation(job_id: str, topic: str, output_format: str, custom_script: str = None):
     """Background task to process audio-first video generation"""

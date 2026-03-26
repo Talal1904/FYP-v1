@@ -6,6 +6,7 @@ import TopicInput from "@/components/TopicInput";
 import TopicCard from "@/components/TopicCard";
 import AudioToggle from "@/components/AudioToggle";
 import VideoPlayer from "@/components/VideoPlayer";
+import FeedbackChat from "@/components/FeedbackChat";
 import { toast } from "@/hooks/use-toast";
 
 const sampleTopics = [
@@ -61,6 +62,8 @@ const Index = () => {
   const [generatedVideo, setGeneratedVideo] = useState<string | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | undefined>(undefined);
   const [currentGeneratingTopic, setCurrentGeneratingTopic] = useState<string>("");
+  const [currentJobId, setCurrentJobId] = useState<string | null>(null);
+  const [videoEl, setVideoEl] = useState<HTMLVideoElement | null>(null);
 
   const handleTopicSelect = (topicItem: typeof sampleTopics[0]) => {
     setSelectedTopic(topicItem.id);
@@ -81,9 +84,12 @@ const Index = () => {
     setCurrentGeneratingTopic(topic);
     setGeneratedVideo(null);
     setDownloadUrl(undefined);
+    setCurrentJobId(null);
+    setVideoEl(null);
 
     try {
       const resp = await api.generateVideo(topic);
+      setCurrentJobId(resp.job_id);
 
       toast({
         title: "Video generation started",
@@ -109,7 +115,8 @@ const Index = () => {
             }
 
             if (videoPath) {
-              const url = api.getVideoUrl(videoPath);
+              // Prefer download endpoint for playback to avoid OS-specific filesystem paths.
+              const url = api.getDownloadUrl(resp.job_id, fileType);
               setGeneratedVideo(url);
 
               // Set download URL
@@ -197,7 +204,17 @@ const Index = () => {
             downloadUrl={downloadUrl}
             isLoading={isGenerating}
             topic={currentGeneratingTopic}
+            onVideoElement={(el) => {
+              setVideoEl(el);
+            }}
           />
+
+          {/* Feedback Chat (under video) */}
+          {generatedVideo && (
+            <div className="mt-6">
+              <FeedbackChat videoEl={videoEl} jobId={currentJobId} />
+            </div>
+          )}
         </div>
 
         {/* Audio Toggle */}
