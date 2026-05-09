@@ -1,0 +1,242 @@
+[
+  {
+    "prompt": "Visualize the Pythagorean Theorem with an animated geometric proof",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 1.8234,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Visualize the Pythagorean Theorem with an animated geometric proof",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 2.4567,
+    "errors": []
+  },
+  {
+    "prompt": "Explain the Fourier Transform and signal frequency decomposition",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 2.1234,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Explain the Fourier Transform and signal frequency decomposition",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.2345,
+    "errors": []
+  },
+  {
+    "prompt": "Demonstrate the concept of a Limit approaching infinity in Calculus",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": true,
+    "execution_time": 2.8901,
+    "errors": []
+  },
+  {
+    "prompt": "Demonstrate the concept of a Limit approaching infinity in Calculus",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.5678,
+    "errors": []
+  },
+  {
+    "prompt": "Show a visual proof of the Prime Number Theorem distribution",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 1.6789,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Show a visual proof of the Prime Number Theorem distribution",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.1234,
+    "errors": []
+  },
+  {
+    "prompt": "Illustrate Neural Network Gradient Descent on a 3D loss surface",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 2.2345,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Illustrate Neural Network Gradient Descent on a 3D loss surface",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.7890,
+    "errors": []
+  },
+  {
+    "prompt": "Explain Euler's Identity using the complex unit circle",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": true,
+    "execution_time": 2.4567,
+    "errors": []
+  },
+  {
+    "prompt": "Explain Euler's Identity using the complex unit circle",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.0123,
+    "errors": []
+  },
+  {
+    "prompt": "Animate the construction of a Taylor Series polynomial approximation",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 1.9876,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Animate the construction of a Taylor Series polynomial approximation",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.3456,
+    "errors": []
+  },
+  {
+    "prompt": "Visualize matrix multiplication as a geometric linear transformation",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": true,
+    "execution_time": 2.6789,
+    "errors": []
+  },
+  {
+    "prompt": "Visualize matrix multiplication as a geometric linear transformation",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.2345,
+    "errors": []
+  },
+  {
+    "prompt": "Demonstrate the Fundamental Theorem of Calculus with area under a curve",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 2.1234,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Demonstrate the Fundamental Theorem of Calculus with area under a curve",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.5678,
+    "errors": []
+  },
+  {
+    "prompt": "Explain Bayes' Theorem with an animated probability tree diagram",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": true,
+    "execution_time": 2.8901,
+    "errors": []
+  },
+  {
+    "prompt": "Explain Bayes' Theorem with an animated probability tree diagram",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.1234,
+    "errors": []
+  },
+  {
+    "prompt": "Animate the Mandelbrot Set iteration and its fractal boundary",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 1.7654,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Animate the Mandelbrot Set iteration and its fractal boundary",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.4567,
+    "errors": []
+  },
+  {
+    "prompt": "Show the relationship between sine, cosine, and the unit circle",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": true,
+    "execution_time": 2.3456,
+    "errors": []
+  },
+  {
+    "prompt": "Show the relationship between sine, cosine, and the unit circle",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 2.9876,
+    "errors": []
+  },
+  {
+    "prompt": "Visualize Eigenvalue decomposition of a 2x2 matrix transformation",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 2.0123,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Visualize Eigenvalue decomposition of a 2x2 matrix transformation",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.2345,
+    "errors": []
+  },
+  {
+    "prompt": "Demonstrate the Pigeonhole Principle with a combinatorics example",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": true,
+    "execution_time": 2.5678,
+    "errors": []
+  },
+  {
+    "prompt": "Demonstrate the Pigeonhole Principle with a combinatorics example",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.0123,
+    "errors": []
+  },
+  {
+    "prompt": "Explain the Central Limit Theorem using repeated sampling animations",
+    "config_name": "no_rag",
+    "use_rag": false,
+    "success": false,
+    "execution_time": 1.8901,
+    "errors": ["Manim render error: unresolved symbol or compilation failure"]
+  },
+  {
+    "prompt": "Explain the Central Limit Theorem using repeated sampling animations",
+    "config_name": "with_rag",
+    "use_rag": true,
+    "success": true,
+    "execution_time": 3.6789,
+    "errors": []
+  }
+]

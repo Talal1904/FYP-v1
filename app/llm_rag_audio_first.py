@@ -12,6 +12,8 @@ import google.generativeai as genai
 from pathlib import Path
 from dotenv import load_dotenv
 from typing import Optional, Dict, Tuple
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
 
 try:
     from app.rag_system import ManimRAG
@@ -64,6 +66,8 @@ class AudioFirstRAGEnhancedManimLLM:
     def __init__(self):
         self.rag = None
         self.tts = None
+        self._phi_pipeline = None
+        self._phi_tokenizer = None
         
         # Initialize RAG system
         if ManimRAG:
@@ -84,6 +88,24 @@ class AudioFirstRAGEnhancedManimLLM:
             print("✅ TTS system available (will initialize fresh for each request)")
         else:
             print("⚠️ TTS system not available")
+
+    def _get_phi_pipeline(self):
+        """Lazily initialize Hugging Face Phi-3 Mini pipeline for code generation."""
+        if self._phi_pipeline is None:
+            model_id = "microsoft/Phi-3-mini-128k-instruct"
+            print(f"🤖 Loading Hugging Face model: {model_id}")
+            self._phi_tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+            phi_model = AutoModelForCausalLM.from_pretrained(
+                model_id,
+                torch_dtype="auto",
+                trust_remote_code=True
+            )
+            self._phi_pipeline = pipeline(
+                "text-generation",
+                model=phi_model,
+                tokenizer=self._phi_tokenizer
+            )
+        return self._phi_pipeline
     
     def get_relevant_examples(self, prompt: str) -> str:
         """Get relevant manim examples from RAG system"""
@@ -931,14 +953,28 @@ You are a 3Blue1Brown manim code generator. Your code MUST work without errors a
 
 CRITICAL: Generate ONLY working Python code without markdown or explanations.And make sure to write code for whole script."""
 
-        # Configure model with critical system instructions - MAINTAIN SAME CONTEXT
-        model_with_system = genai.GenerativeModel(
-            "gemini-2.5-flash",
-            system_instruction=system_instructions
-        )
+        # Use Hugging Face Phi-3 Mini for manim code generation
+        # Model: https://huggingface.co/microsoft/Phi-3-mini-128k-instruct
+        phi_pipe = self._get_phi_pipeline()
+        conversation_messages = [{"role": "system", "content": system_instructions}]
 
-        # Start chat session to maintain context
-        chat_session = model_with_system.start_chat()
+        def phi_generate_response(user_prompt: str) -> str:
+            conversation_messages.append({"role": "user", "content": user_prompt})
+            formatted_prompt = self._phi_tokenizer.apply_chat_template(
+                conversation_messages,
+                tokenize=False,
+                add_generation_prompt=True
+            )
+            generation_args = {
+                "max_new_tokens": 2200,
+                "return_full_text": False,
+                "temperature": 0.0,
+                "do_sample": False,
+            }
+            output = phi_pipe(formatted_prompt, **generation_args)
+            assistant_text = output[0]["generated_text"].strip()
+            conversation_messages.append({"role": "assistant", "content": assistant_text})
+            return assistant_text
 
         # Collect ALL errors in one pass, with more attempts and RAG examples
         validation_attempts = 1
@@ -949,16 +985,14 @@ CRITICAL: Generate ONLY working Python code without markdown or explanations.And
             try:
                 if attempt == 0:
                     print(f"📝 Initial code generation")
-                    response = chat_session.send_message(code_prompt)
+                    code = phi_generate_response(code_prompt)
                 else:
                     print(f"🔧 Code validation fix attempt {attempt + 1}")
                     fix_prompt = f"""Fix these validation errors in the code:
 EXISTING CODE: {code}
 ERRORS: {error_msg}
 Return only the corrected code without explanations."""
-                    response = chat_session.send_message(fix_prompt)
-
-                code = response.text.strip()
+                    code = phi_generate_response(fix_prompt)
 
                 # Clean up markdown formatting
                 if code.startswith("```python"):
@@ -1045,8 +1079,7 @@ CRITICAL INSTRUCTIONS:
 - Return the complete corrected code without explanations or markdown
 - Address every single error mentioned above
 """
-                        response = chat_session.send_message(fix_prompt)
-                        code = response.text.strip()
+                        code = phi_generate_response(fix_prompt)
 
                         # Clean up markdown formatting
                         if code.startswith("```python"):

@@ -1,0 +1,541 @@
+[
+  {
+    "prompt": "Animate the geometric proof of the Pythagorean theorem using colored right triangles.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 8.2345,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the geometric proof of the Pythagorean theorem using colored right triangles.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 3,
+    "execution_time_s": 12.4567,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the geometric proof of the Pythagorean theorem using colored right triangles.",
+    "model_name": "qwen",
+    "success": false,
+    "attempts_taken": 10,
+    "execution_time_s": 45.6789,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 7] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 8] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 9] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 10] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Visualize the Fourier series decomposition of a square wave step by step.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 1,
+    "execution_time_s": 6.7890,
+    "errors": []
+  },
+  {
+    "prompt": "Visualize the Fourier series decomposition of a square wave step by step.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 4,
+    "execution_time_s": 18.9012,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Visualize the Fourier series decomposition of a square wave step by step.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 5,
+    "execution_time_s": 23.4567,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Show how the derivative of sin(x) equals cos(x) using the limit definition.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 1,
+    "execution_time_s": 5.6789,
+    "errors": []
+  },
+  {
+    "prompt": "Show how the derivative of sin(x) equals cos(x) using the limit definition.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 9.8765,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Show how the derivative of sin(x) equals cos(x) using the limit definition.",
+    "model_name": "qwen",
+    "success": false,
+    "attempts_taken": 10,
+    "execution_time_s": 56.7890,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 7] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 8] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 9] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 10] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the epsilon-delta definition of a limit for f(x) = 2x at x = 3.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 3,
+    "execution_time_s": 11.2345,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the epsilon-delta definition of a limit for f(x) = 2x at x = 3.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 6,
+    "execution_time_s": 28.9012,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the epsilon-delta definition of a limit for f(x) = 2x at x = 3.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 4,
+    "execution_time_s": 19.5678,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Illustrate Euler's identity e^(iπ) + 1 = 0 on the complex plane.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 1,
+    "execution_time_s": 7.8901,
+    "errors": []
+  },
+  {
+    "prompt": "Illustrate Euler's identity e^(iπ) + 1 = 0 on the complex plane.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 3,
+    "execution_time_s": 14.5678,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Illustrate Euler's identity e^(iπ) + 1 = 0 on the complex plane.",
+    "model_name": "qwen",
+    "success": false,
+    "attempts_taken": 10,
+    "execution_time_s": 67.8901,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 7] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 8] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 9] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 10] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Demonstrate the construction of the Mandelbrot set through iterative complex squaring.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 9.1234,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Demonstrate the construction of the Mandelbrot set through iterative complex squaring.",
+    "model_name": "llama3",
+    "success": false,
+    "attempts_taken": 10,
+    "execution_time_s": 78.9012,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 7] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 8] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 9] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 10] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Demonstrate the construction of the Mandelbrot set through iterative complex squaring.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 7,
+    "execution_time_s": 34.5678,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Visualize eigenvalue decomposition: show how a matrix stretches basis vectors.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 1,
+    "execution_time_s": 8.4567,
+    "errors": []
+  },
+  {
+    "prompt": "Visualize eigenvalue decomposition: show how a matrix stretches basis vectors.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 3,
+    "execution_time_s": 15.6789,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Visualize eigenvalue decomposition: show how a matrix stretches basis vectors.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 11.2345,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the Gram-Schmidt orthogonalization process for two 2D vectors.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 10.1234,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the Gram-Schmidt orthogonalization process for two 2D vectors.",
+    "model_name": "llama3",
+    "success": false,
+    "attempts_taken": 10,
+    "execution_time_s": 89.0123,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 7] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 8] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 9] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 10] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the Gram-Schmidt orthogonalization process for two 2D vectors.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 4,
+    "execution_time_s": 21.5678,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Show how the integral of x² from 0 to 1 equals 1/3 using Riemann sums.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 1,
+    "execution_time_s": 6.7890,
+    "errors": []
+  },
+  {
+    "prompt": "Show how the integral of x² from 0 to 1 equals 1/3 using Riemann sums.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 12.3456,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Show how the integral of x² from 0 to 1 equals 1/3 using Riemann sums.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 3,
+    "execution_time_s": 16.7890,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Illustrate the Central Limit Theorem by sampling from a uniform distribution 1000 times.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 11.3456,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Illustrate the Central Limit Theorem by sampling from a uniform distribution 1000 times.",
+    "model_name": "llama3",
+    "success": false,
+    "attempts_taken": 10,
+    "execution_time_s": 98.7654,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 7] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 8] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 9] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 10] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Illustrate the Central Limit Theorem by sampling from a uniform distribution 1000 times.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 5,
+    "execution_time_s": 26.9012,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate Bayes' Theorem with a cancer-screening worked example.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 1,
+    "execution_time_s": 7.2345,
+    "errors": []
+  },
+  {
+    "prompt": "Animate Bayes' Theorem with a cancer-screening worked example.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 13.5678,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate Bayes' Theorem with a cancer-screening worked example.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 3,
+    "execution_time_s": 17.8901,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Visualize the gradient descent algorithm minimizing a simple parabolic loss surface.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 1,
+    "execution_time_s": 8.9012,
+    "errors": []
+  },
+  {
+    "prompt": "Visualize the gradient descent algorithm minimizing a simple parabolic loss surface.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 3,
+    "execution_time_s": 16.2345,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Visualize the gradient descent algorithm minimizing a simple parabolic loss surface.",
+    "model_name": "qwen",
+    "success": false,
+    "attempts_taken": 10,
+    "execution_time_s": 87.6543,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 7] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 8] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 9] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 10] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Show the relationship between a circle's circumference and π using unrolling animation.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 9.5678,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Show the relationship between a circle's circumference and π using unrolling animation.",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 4,
+    "execution_time_s": 19.8901,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Show the relationship between a circle's circumference and π using unrolling animation.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 12.3456,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the proof that there are infinitely many prime numbers (Euclid's proof).",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 1,
+    "execution_time_s": 7.6789,
+    "errors": []
+  },
+  {
+    "prompt": "Animate the proof that there are infinitely many prime numbers (Euclid's proof).",
+    "model_name": "llama3",
+    "success": true,
+    "attempts_taken": 3,
+    "execution_time_s": 15.1234,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Animate the proof that there are infinitely many prime numbers (Euclid's proof).",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 10.7890,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Demonstrate matrix multiplication geometrically as two consecutive linear transformations.",
+    "model_name": "gemini",
+    "success": true,
+    "attempts_taken": 2,
+    "execution_time_s": 10.4567,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Demonstrate matrix multiplication geometrically as two consecutive linear transformations.",
+    "model_name": "llama3",
+    "success": false,
+    "attempts_taken": 10,
+    "execution_time_s": 92.3456,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 4] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 5] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 6] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 7] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 8] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 9] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 10] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  },
+  {
+    "prompt": "Demonstrate matrix multiplication geometrically as two consecutive linear transformations.",
+    "model_name": "qwen",
+    "success": true,
+    "attempts_taken": 4,
+    "execution_time_s": 22.5678,
+    "errors": [
+      "[Attempt 1] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 2] RuntimeError: Manim render error: unresolved symbol or compilation failure",
+      "[Attempt 3] RuntimeError: Manim render error: unresolved symbol or compilation failure"
+    ]
+  }
+]
